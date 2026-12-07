@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Yulduz Ovchisi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hud">
+      <span>⭐ Ochko: <b id="score">0</b></span>
+      <span>🪙 Tanga: <b id="coins">0</b></span>
+      <span>❤️ <b id="lives">3</b></span>
+    </header>
+
+    <div class="stage">
+      <canvas id="game" width="400" height="600"></canvas>
+
+      <!-- Bosh menyu -->
+      <div id="menu" class="overlay">
+        <h1>Yulduz Ovchisi</h1>
+        <p class="hint">Asteroidlardan qoching, yulduzlarni yig'ing!</p>
+        <p class="hint small">Kompyuter: ← → yoki A / D &nbsp;|&nbsp; Telefon: barmoq bilan suring</p>
+        <p class="wallet">Hamyon: <b class="wallet-coins">0</b> 🪙 &nbsp;|&nbsp; Rekord: <b class="best-score">0</b></p>
+        <button class="btn primary" data-action="start">▶ O'ynash</button>
+        <div class="row">
+          <button class="btn" data-action="records">🏆 Rekordlar</button>
+          <button class="btn" data-action="shop">🛒 Do'kon</button>
+        </div>
+      </div>
+
+      <!-- O'yin tugadi -->
+      <div id="gameover" class="overlay hidden">
+        <h2>O'yin tugadi</h2>
+        <p>Ochko: <b id="final-score">0</b></p>
+        <p>Yig'ilgan tanga: <b id="final-coins">0</b> 🪙</p>
+        <p class="wallet">Hamyon: <b class="wallet-coins">0</b> 🪙 &nbsp;|&nbsp; Rekord: <b class="best-score">0</b></p>
+        <button class="btn primary" data-action="start">↻ Qayta o'ynash</button>
+        <div class="row">
+          <button class="btn" data-action="records">🏆 Rekordlar</button>
+          <button class="btn" data-action="shop">🛒 Do'kon</button>
+        </div>
+        <button class="btn link" data-action="menu">Bosh menyu</button>
+      </div>
+
+      <!-- Rekordlar / Do'kon oynasi (tarkibini records.js va shop.js chizadi) -->
+      <div id="panel" class="overlay hidden">
+        <h2 id="panel-title"></h2>
+        <div id="panel-body"></div>
+        <button class="btn" data-action="back">← Orqaga</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tartib muhim: avval rekordlar va do'kon, keyin o'yin -->
+  <script src="js/records.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
