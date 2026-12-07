@@ -26,8 +26,13 @@ html, body {
   gap: 6px;
   padding: 8px 12px;
   background: #121a36;
+  border: 1px solid #222f61;
   border-radius: 10px;
   font-size: 14px;
+}
+
+.hud span {
+  white-space: nowrap;
 }
 
 .stage {
