@@ -1,10 +1,5 @@
 /*
  * Yulduz Ovchisi — asosiy o'yin logikasi.
- *
- * Bu fayl Records (js/records.js) va Shop (js/shop.js) obyektlaridan
- * foydalanadi. Ularning qaysi funksiyalari chaqirilishi o'sha fayllarning
- * boshida yozilgan. Rekordlar va do'konni qilayotganda bu faylni
- * o'zgartirish shart emas.
  */
 (() => {
   const canvas = document.getElementById('game');
@@ -14,11 +9,10 @@
 
   const $ = (id) => document.getElementById(id);
   const hud = { score: $('score'), coins: $('coins'), lives: $('lives') };
-  const screens = { menu: $('menu'), gameover: $('gameover'), panel: $('panel') };
+  const screens = { menu: $('menu'), gameover: $('gameover') };
 
   // ---------- Holat ----------
   let state = 'menu';            // 'menu' | 'play' | 'over'
-  let returnScreen = 'menu';     // panel yopilganda qaytiladigan oyna
   let player, rocks, stars, sparks, score, coins, lives, time;
   let rockTimer, starTimer, invuln, lastTs = 0;
   let targetX = null;
@@ -36,13 +30,13 @@
   const hit = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r;
 
   function reset() {
-    player = { x: W / 2, y: H - 60, r: 16, speed: 300, color: Shop.getShipColor() };
+    player = { x: W / 2, y: H - 60, r: 16, speed: 300, color: '#4fc3f7' };
     rocks = [];
     stars = [];
     sparks = [];
     score = 0;
     coins = 0;
-    lives = 3 + Shop.getExtraLives();
+    lives = 3;
     time = 0;
     rockTimer = 0.5;
     starTimer = 1;
@@ -54,11 +48,6 @@
     for (const key in screens) screens[key].classList.toggle('hidden', key !== name);
   }
 
-  function refreshWallet() {
-    document.querySelectorAll('.wallet-coins').forEach((el) => (el.textContent = Shop.getCoins()));
-    document.querySelectorAll('.best-score').forEach((el) => (el.textContent = Records.getBest()));
-  }
-
   function startGame() {
     reset();
     state = 'play';
@@ -68,31 +57,9 @@
 
   function gameOver() {
     state = 'over';
-    Records.saveScore(score);
-    Shop.addCoins(coins);
     $('final-score').textContent = score;
     $('final-coins').textContent = coins;
-    refreshWallet();
     show('gameover');
-  }
-
-  function openPanel(kind) {
-    returnScreen = state === 'over' ? 'gameover' : 'menu';
-    const body = $('panel-body');
-    body.innerHTML = '';
-    if (kind === 'records') {
-      $('panel-title').textContent = '🏆 Rekordlar';
-      Records.render(body);
-    } else {
-      $('panel-title').textContent = "🛒 Do'kon";
-      Shop.render(body);
-    }
-    show('panel');
-  }
-
-  function closePanel() {
-    refreshWallet();
-    show(returnScreen);
   }
 
   document.addEventListener('click', (e) => {
@@ -100,15 +67,13 @@
     if (!btn) return;
     const action = btn.dataset.action;
     if (action === 'start') startGame();
-    else if (action === 'records' || action === 'shop') openPanel(action);
-    else if (action === 'back') closePanel();
-    else if (action === 'menu') { state = 'menu'; refreshWallet(); show('menu'); }
+    else if (action === 'menu') { state = 'menu'; show('menu'); }
   });
 
   // ---------- Boshqaruv ----------
   window.addEventListener('keydown', (e) => {
     keys[e.key.toLowerCase()] = true;
-    if ((e.key === ' ' || e.key === 'Enter') && state !== 'play' && screens.panel.classList.contains('hidden')) {
+    if ((e.key === ' ' || e.key === 'Enter') && state !== 'play') {
       e.preventDefault();
       startGame();
     }
@@ -300,6 +265,5 @@
   }
 
   reset();
-  refreshWallet();
   requestAnimationFrame(loop);
 })();

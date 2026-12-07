@@ -68,9 +68,6 @@ h2 { font-size: 24px; color: #ffd54f; }
 
 .hint { opacity: 0.85; }
 .small { font-size: 13px; }
-.wallet { font-size: 14px; opacity: 0.9; }
-
-.row { display: flex; gap: 10px; }
 
 .btn {
   font: inherit;
@@ -86,13 +83,3 @@ h2 { font-size: 24px; color: #ffd54f; }
 .btn.primary { background: #ffb300; color: #1a1300; font-weight: 700; font-size: 18px; padding: 12px 28px; }
 .btn.primary:hover { background: #ffc233; }
 .btn.link { background: none; text-decoration: underline; opacity: 0.8; }
-
-#panel-body { width: 100%; max-width: 320px; }
-
-.placeholder {
-  padding: 16px;
-  border: 2px dashed #3a4a8a;
-  border-radius: 10px;
-  opacity: 0.85;
-  line-height: 1.5;
-}
